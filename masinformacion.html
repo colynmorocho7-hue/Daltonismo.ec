@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información sobre el Daltonismo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            color: #333;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .info {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 3px solid #f1c40f;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, #f39c12, #e67e22);
+            opacity: 0.4;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #8e44ad;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        p, li {
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        .interactive {
+            margin: 20px 0;
+        }
+
+        .buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button, .btn-link {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        button:hover, .btn-link:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            filter: brightness(1.05);
+        }
+
+        button:active, .btn-link:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .pill {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #ecf0f1;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .info {
+                padding: 18px 20px;
+            }
+            button, .btn-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="info">
+            <h1>¿Qué es el Daltonismo?</h1>
+            <p>El daltonismo es una alteración de la visión que dificulta distinguir correctamente algunos colores, sobre todo combinaciones como rojo-verde o azul-amarillo.[web:38]</p>
+            <span class="pill">Tema: Visión del color</span>
+
+            <div class="interactive">
+                <h2>Explora más detalles</h2>
+                <div class="buttons-row">
+                    <button onclick="mostrarDetalles()">
+                        🔍 Ver detalles
+                    </button>
+                    <button class="btn-secondary" onclick="ocultarDetalles()">
+                        🙈 Ocultar detalles
+                    </button>
+
+                    <!-- BOTÓN DE REGRESAR: CAMBIA AQUÍ EL LINK -->
+                    <a href="index.html" class="btn-link">
+                        ⬅ Volver al inicio
+                    </a>
+                    <!-- Ejemplo: pon el nombre de tu página principal en lugar de ASI_VEO_YO.html -->
+                </div>
+
+                <div id="detalles" class="hidden">
+                    <h2>Causas</h2>
+                    <p>La mayoría de los casos se deben a cambios genéticos en las células de la retina llamadas conos, que son las que detectan los colores.[web:38]</p>
+
+                    <h2>Tipos principales</h2>
+                    <ul>
+                        <li><strong>Rojo–verde:</strong> dificultad para diferenciar rojos y verdes.</li>
+                        <li><strong>Azul–amarillo:</strong> problemas para distinguir azules de amarillos.[web:38]</li>
+                        <li><strong>Monocromatismo:</strong> visión casi solo en tonos de gris (es muy poco frecuente).[web:38]</li>
+                    </ul>
+
+                    <h2>Síntomas</h2>
+                    <p>Las personas pueden confundir colores, tener problemas al interpretar gráficos o mapas y necesitar más contraste para diferenciar elementos.[web:38]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarDetalles() {
+            document.getElementById('detalles').classList.remove('hidden');
+        }
+
+        function ocultarDetalles() {
+            document.getElementById('detalles').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
